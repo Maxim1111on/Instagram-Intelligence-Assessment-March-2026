@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>What Your Personal Brand Is Actually Costing You — Hypnotiic Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080808;--s1:#101010;--s2:#161616;--b1:#1f1f1f;--b2:#2a2a2a;--gold:#c8a84b;--gold2:#e2c97e;--white:#ede8e0;--mid:#6a6a6a;--dim:#3a3a3a;--red:#e74c3c;--green:#2ecc71;--orange:#e67e22}
+html,body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;min-height:100vh}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;position:relative;background:var(--bg)}
+.glow{position:fixed;top:0;left:50%;transform:translateX(-50%);width:700px;height:350px;background:radial-gradient(ellipse at 50% 0%,rgba(200,168,75,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+.card{width:100%;max-width:660px;background:var(--s1);border:1px solid var(--b1);border-radius:6px;padding:clamp(32px,5vw,56px) clamp(24px,5vw,52px);position:relative;z-index:1;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.q-transition{animation:slideIn .3s cubic-bezier(.22,1,.36,1) both}
+.hidden{display:none!important}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;font-weight:500}
+.display{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,52px);font-weight:300;line-height:1.1;color:#fff;margin-bottom:20px}
+.display em{font-style:italic;color:var(--gold)}
+.body-text{font-size:15px;color:#a0a0a0;line-height:1.85;font-weight:300;margin-bottom:36px}
+.rule{width:36px;height:1px;background:var(--gold);opacity:.4;margin-bottom:32px}
+.btn{background:var(--gold);color:#080808;border:none;padding:15px 32px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:all .2s;width:100%}
+.btn:hover:not(:disabled){background:var(--gold2);transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;border:1px solid var(--b2);color:var(--dim);padding:13px 24px;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-ghost:hover{border-color:var(--dim);color:var(--white)}
+.btn-row{display:flex;gap:10px;margin-top:24px}
+.proof{display:flex;justify-content:center;gap:32px;margin-top:20px;flex-wrap:wrap}
+.pitem{text-align:center}
+.pnum{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold)}
+.plbl{font-size:10px;color:var(--dim);letter-spacing:.08em}
+
+/* Resume banner */
+.resume-banner{background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.25);border-radius:4px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.resume-txt{font-size:13px;color:var(--white);line-height:1.5}
+.resume-txt strong{color:var(--gold)}
+.resume-btns{display:flex;gap:8px;flex-shrink:0}
+.rbtn{font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:3px;cursor:pointer;transition:all .2s}
+.rbtn-primary{background:var(--gold);color:#080808;border:none;font-weight:600}
+.rbtn-ghost{background:transparent;border:1px solid var(--b2);color:var(--dim)}
+.rbtn-ghost:hover{border-color:var(--mid);color:var(--white)}
+
+/* Testimonials */
+.tstrip{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.tcard-sm{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:14px 16px}
+.tcard-sm-text{font-size:13px;color:#888;line-height:1.65;font-style:italic;margin-bottom:8px;font-weight:300}
+.tcard-sm-name{font-size:11px;color:var(--gold)}
+.tcard-sm-role{font-size:10px;color:var(--dim);margin-top:2px}
+
+/* Quiz */
+.prog-wrap{margin-bottom:36px}
+.prog-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.prog-track{height:1px;background:var(--b2)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.22,1,.36,1)}
+.q-num{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,4vw,32px);font-weight:400;line-height:1.35;color:#fff;margin-bottom:28px}
+.choices{display:flex;flex-direction:column;gap:10px;margin-bottom:4px}
+.choice{background:transparent;border:1px solid #2e2e2e;color:#c0c0c0;padding:15px 20px;border-radius:4px;cursor:pointer;text-align:left;font-family:'Outfit',sans-serif;font-size:14px;transition:all .18s ease;line-height:1.5}
+.choice:hover{border-color:var(--gold);color:#fff;background:rgba(200,168,75,.06)}
+.choice.sel{border-color:var(--gold);color:var(--gold2);background:rgba(200,168,75,.1)}
+.other-input{width:100%;margin-top:8px;background:var(--s2);border:1px solid var(--b2);color:var(--white);font-family:'Outfit',sans-serif;font-size:13px;padding:12px 16px;border-radius:4px;outline:none;transition:border-color .2s}
+.other-input:focus{border-color:var(--gold)}
+.other-input::placeholder{color:var(--dim)}
+.q-area{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--white);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;padding:16px;border-radius:4px;resize:none;min-height:96px;line-height:1.65;outline:none;transition:border-color .2s;margin-bottom:16px}
+.q-area:focus{border-color:var(--gold)}
+.q-area::placeholder{color:var(--dim)}
+.optional-note{font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.5}
+
+/* Gate */
+.gate-stats{display:flex;justify-content:space-around;margin-bottom:24px;padding:16px;background:var(--s2);border:1px solid var(--b1);border-radius:4px;flex-wrap:wrap;gap:8px}
+.gstat-n{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);display:block}
+.gstat-l{font-size:10px;color:var(--dim);letter-spacing:.06em}
+.lbl{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.inp{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--white);font-family:'Outfit',sans-serif;font-size:15px;padding:15px 16px;border-radius:4px;outline:none;transition:border-color .2s;margin-bottom:16px}
+.inp:focus{border-color:var(--gold)}
+.inp::placeholder{color:var(--dim)}
+.fine{font-size:11px;color:var(--dim);margin-top:14px;line-height:1.6}
+.err{font-size:12px;color:var(--red);margin:6px 0 8px}
+
+/* Loading */
+.load-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--white);margin-bottom:8px}
+.load-sub{font-size:13px;color:var(--mid);margin-bottom:36px;font-weight:300}
+.lsteps{list-style:none}
+.lstep{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--b1);font-size:13px;color:var(--dim);transition:color .4s}
+.lstep.active{color:var(--gold)}
+.lstep.done{color:var(--b2)}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--b2);flex-shrink:0;transition:all .4s}
+.lstep.active .ldot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* Results */
+.revenue-gap-box{background:linear-gradient(135deg,rgba(200,168,75,.1),rgba(200,168,75,.03));border:1px solid rgba(200,168,75,.35);border-radius:5px;padding:24px 28px;margin-bottom:36px}
+.rg-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.rg-text{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,23px);color:var(--white);line-height:1.45;font-weight:400}
+.score-row{display:flex;align-items:center;gap:24px;margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid var(--b1)}
+.score-ring{width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.score-n{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1}
+.score-of{font-size:9px;letter-spacing:.1em;color:var(--mid);margin-top:2px}
+.score-hl{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;line-height:1.3;color:var(--white);margin-bottom:8px}
+.arch-tag{display:inline-block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:2px}
+.rsec{margin-bottom:32px}
+.rtitle{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.rbody{font-size:14px;color:#888;line-height:1.85;font-weight:300}
+
+/* Content gaps */
+.gap-cards{display:flex;flex-direction:column;gap:10px}
+.gap-card{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:16px 18px}
+.gap-title{font-size:12px;color:var(--white);font-weight:500;margin-bottom:6px}
+.gap-body{font-size:13px;color:#6a6a6a;line-height:1.65;font-weight:300}
+
+/* Content ideas */
+.idea-cards{display:flex;flex-direction:column;gap:12px}
+.idea-card{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:16px 18px}
+.idea-hook{font-size:14px;color:var(--white);font-weight:500;margin-bottom:8px;line-height:1.45}
+.idea-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.idea-format{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.2);border-radius:2px;padding:3px 8px}
+.idea-why{font-size:12px;color:#5a5a5a;line-height:1.6;font-weight:300}
+
+/* Mid-page CTA */
+.mid-cta{background:var(--s2);border:1px solid rgba(200,168,75,.2);border-radius:5px;padding:28px;text-align:center;margin:36px 0}
+.mid-cta-head{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--white);margin-bottom:8px;line-height:1.3}
+.mid-cta-sub{font-size:12px;color:var(--mid);margin-bottom:18px;line-height:1.65}
+.mid-cta-btn{background:var(--gold);color:#080808;border:none;padding:14px 32px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:all .2s;display:inline-block}
+.mid-cta-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* Competitors */
+.tier-section{margin-bottom:28px}
+.tier-header{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--b1)}
+.tier-name{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tier-desc{font-size:11px;color:var(--mid)}
+.clist{display:flex;flex-direction:column;gap:8px}
+.ccard{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:14px 16px}
+.ctop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cname{font-size:14px;font-weight:500;color:var(--white)}
+.chandle{font-size:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,168,75,.3);padding-bottom:1px}
+.chandle:hover{color:var(--gold2)}
+.cfoll{font-size:11px;color:var(--mid);margin-left:auto}
+.cbio{font-size:11px;color:#5a5a5a;font-style:italic;margin-top:6px;line-height:1.5}
+.cwhy-row{display:flex;align-items:flex-start;justify-content:space-between;margin-top:10px;gap:12px}
+.cwhy{font-size:12px;color:#4a4a4a;line-height:1.55;flex:1;font-weight:300}
+.cview{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.cview:hover{color:var(--gold2)}
+
+/* Spinner */
+.viral-spinner{width:28px;height:28px;border:1px solid var(--b2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.viral-error{font-size:12px;color:var(--mid);padding:16px;background:var(--s2);border-radius:4px;border:1px solid var(--b1);text-align:center;line-height:1.6}
+
+/* What it takes */
+.takes-section{background:var(--s2);border:1px solid var(--b1);border-radius:5px;padding:24px 28px;margin:36px 0}
+.takes-title{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.takes-head{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--white);margin-bottom:16px;line-height:1.35}
+.takes-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.takes-item{display:flex;gap:12px;font-size:13px;color:#888;line-height:1.6}
+.takes-arrow{color:var(--gold);flex-shrink:0}
+.takes-closer{font-size:13px;color:#5a5a5a;line-height:1.7;border-top:1px solid var(--b1);padding-top:16px}
+.takes-closer strong{color:var(--white)}
+
+/* Delivery + CTA */
+.dstrip{background:var(--s2);border:1px solid var(--b2);border-radius:4px;padding:20px;margin:24px 0}
+.dtitle{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sent{font-size:13px;color:var(--green);padding:4px 0}
+.spam-warn{font-size:12px;color:var(--gold);background:rgba(200,168,75,.07);border:1px solid rgba(200,168,75,.2);border-radius:3px;padding:10px 14px;margin-top:8px;line-height:1.6}
+.cta-box{background:linear-gradient(135deg,rgba(200,168,75,.06),rgba(192,57,43,.04));border:1px solid rgba(200,168,75,.18);border-radius:5px;padding:36px 32px;text-align:center;margin-top:36px}
+.cta-eye{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.cta-head{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--white);margin-bottom:12px;line-height:1.3}
+.cta-sub{font-size:13px;color:var(--mid);margin-bottom:26px;line-height:1.7;font-weight:300}
+.cta-btn{background:var(--gold);color:#080808;border:none;padding:16px 40px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:all .2s;display:inline-block}
+.cta-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* Research playbook */
+.viral-section{margin-top:40px;padding-top:32px;border-top:1px solid var(--b1)}
+.viral-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.2);border-radius:3px;padding:4px 10px;font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.viral-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500}
+.viral-sub{font-size:13px;color:#6a6a6a;margin-bottom:24px;line-height:1.6}
+.playbook-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.playbook-n{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1;min-width:20px;flex-shrink:0}
+.playbook-title{font-size:13px;color:var(--white);font-weight:500;margin-bottom:3px}
+.playbook-body{font-size:12px;color:#5a5a5a;line-height:1.6}
+
+/* Note box */
+.note-box{background:rgba(200,168,75,0.05);border:1px solid rgba(200,168,75,0.18);border-radius:5px;padding:18px 20px;margin-bottom:32px}
+
+/* Video page */
+.vpage{max-width:740px;margin:0 auto;padding:60px 24px;position:relative;z-index:1}
+.vsec{margin-bottom:52px}
+.vsec-lbl{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.step-cards{display:flex;flex-direction:column;gap:14px}
+.step-card{background:var(--s1);border:1px solid var(--b1);border-radius:5px;padding:20px 24px;display:flex;gap:20px}
+.step-n{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);opacity:.35;line-height:1;flex-shrink:0;width:32px}
+.step-t{font-size:14px;font-weight:500;color:var(--white);margin-bottom:6px}
+.step-b{font-size:13px;color:var(--mid);line-height:1.65;font-weight:300}
+.proof-row{display:flex;border:1px solid var(--b1);border-radius:5px;overflow:hidden;margin-bottom:36px}
+.pcell{flex:1;padding:20px;text-align:center;border-right:1px solid var(--b1)}
+.pcell:last-child{border-right:none}
+.pcelln{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);margin-bottom:4px}
+.pcelll{font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px}
+.tcard{background:var(--s1);border:1px solid var(--b1);border-radius:5px;padding:20px}
+.ttext{font-size:13px;color:#888;line-height:1.7;margin-bottom:10px;font-style:italic;font-weight:300}
+.tname{font-size:11px;color:var(--gold)}
+.trole{font-size:10px;color:var(--dim)}
+.book-box{background:linear-gradient(135deg,rgba(200,168,75,.07),rgba(192,57,43,.04));border:1px solid rgba(200,168,75,.2);border-radius:6px;padding:40px 32px;text-align:center}
+.book-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);margin-bottom:12px;line-height:1.2}
+.book-title em{font-style:italic;color:var(--gold)}
+.book-sub{font-size:14px;color:var(--mid);margin-bottom:28px;line-height:1.7;font-weight:300;max-width:460px;margin-left:auto;margin-right:auto}
+.book-pts{list-style:none;text-align:left;max-width:360px;margin:0 auto 28px;display:flex;flex-direction:column;gap:10px}
+.book-pt{font-size:13px;color:#888;display:flex;gap:10px;font-weight:300}
+.book-pt::before{content:"→";color:var(--gold);flex-shrink:0}
+.max-card{display:flex;gap:20px;background:var(--s1);border:1px solid var(--b1);border-radius:5px;padding:24px;margin-bottom:36px;align-items:flex-start}
+.max-name{font-size:15px;font-weight:500;color:var(--white);margin-bottom:3px}
+.max-role{font-size:11px;color:var(--gold);margin-bottom:8px;letter-spacing:.04em}
+.max-bio{font-size:13px;color:var(--mid);line-height:1.7;font-weight:300}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.vid-wrap{position:relative;padding-top:56.25%;border-radius:6px;overflow:hidden;background:var(--s1);border:1px solid var(--b1)}
+.vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+.img-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start}
+.result-img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--b1);transition:transform .2s}
+.result-img:hover{transform:scale(1.02)}
+@media(max-width:600px){.vid-grid{grid-template-columns:1fr}.img-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tgrid{grid-template-columns:1fr}.proof-row{flex-wrap:wrap}.pcell{flex:1 1 50%;border-bottom:1px solid var(--b1)}.book-box{padding:28px 20px}.score-row{flex-direction:column;text-align:center}.mid-cta{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- ── INTRO ── -->
+<div id="page-intro" class="wrap">
+  <div class="card">
+    <div style="margin-bottom:28px">
+      <div style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);font-weight:500;margin-bottom:10px">Powered by</div>
+      <div style="display:flex;align-items:baseline;line-height:1">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);letter-spacing:.04em">HYPNOT</span><span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);letter-spacing:.04em;border-bottom:1px solid var(--gold);padding-bottom:1px">II</span><span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);letter-spacing:.04em">C MEDIA</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+        <div style="width:16px;height:1px;background:var(--gold);opacity:.5"></div>
+        <span style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500">Instagram Intelligence</span>
+        <div style="width:16px;height:1px;background:var(--gold);opacity:.5"></div>
+      </div>
+    </div>
+
+    <!-- localStorage resume banner (shown if progress saved) -->
+    <div id="resume-banner" class="resume-banner hidden">
+      <div class="resume-txt">You have an unfinished assessment — <strong id="resume-q-label">Question 1</strong> saved.</div>
+      <div class="resume-btns">
+        <button class="rbtn rbtn-primary" onclick="resumeQuiz()">Continue →</button>
+        <button class="rbtn rbtn-ghost" onclick="clearAndStart()">Start Fresh</button>
+      </div>
+    </div>
+
+    <h1 class="display">What Your Personal Brand<br/>Is Actually <em>Costing You</em></h1>
+    <div class="rule"></div>
+    <p class="body-text" style="margin-bottom:20px">Most experts, consultants, and business owners post consistently — and still get ignored. The problem isn't your content volume. It's a hidden positioning gap that's keeping your expertise invisible to the exact people who would pay you for it.</p>
+
+    <div style="background:linear-gradient(135deg,rgba(200,168,75,.08),rgba(200,168,75,.03));border:1px solid rgba(200,168,75,.25);border-radius:5px;padding:20px 22px;margin-bottom:28px;position:relative;overflow:hidden">
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600">⚡ AI-Powered Competitor Intelligence</div>
+      <p style="font-size:13px;color:var(--white);line-height:1.7;font-weight:400;margin-bottom:6px">Our proprietary Instagram Intelligence engine cross-references niche signals, audience behaviour, and engagement patterns to pinpoint <strong style="color:var(--gold)">your most direct competitors</strong> with surgical precision — split into accounts you can model today and aspirational benchmarks to aim for.</p>
+      <p style="font-size:12px;color:var(--mid);line-height:1.6;font-weight:300">No generic lists. No guesswork. Real active creators your ideal audience is already following.</p>
+    </div>
+
+    <p class="body-text" style="margin-bottom:24px;margin-top:0">This 17-question assessment uses behavioural psychology to diagnose your exact visibility blind spots, calculate your positioning gap, and hand you everything you need to start getting seen — all in under 5 minutes.</p>
+
+    <div style="background:rgba(0,0,0,.3);border:1px solid var(--b1);border-radius:5px;padding:20px 22px;margin-bottom:24px">
+      <div style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600">What You Get — Completely Free</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--white)">✦ Your Positioning Gap Calculation</span><span style="color:#555;text-decoration:line-through;font-size:12px">$49</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--white)">✦ Deep Psychological Brand Profile</span><span style="color:#555;text-decoration:line-through;font-size:12px">$97</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--white)">✦ Aspirational + Peer Competitor Matches</span><span style="color:#555;text-decoration:line-through;font-size:12px">$49</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--white)">✦ 3 Content Gaps Nobody In Your Niche Owns</span><span style="color:#555;text-decoration:line-through;font-size:12px">$39</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--white)">✦ 5 Ready-to-Record Content Ideas</span><span style="color:#555;text-decoration:line-through;font-size:12px">$39</span></div>
+      </div>
+      <div style="border-top:1px solid var(--b1);padding-top:14px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:11px;color:var(--mid);letter-spacing:.06em;margin-bottom:3px">TOTAL VALUE</div><div style="font-size:22px;color:#444;text-decoration:line-through;font-family:'Cormorant Garamond',serif;font-weight:300">$273</div></div>
+        <div style="text-align:right"><div style="font-size:28px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:600">FREE</div><div style="font-size:11px;color:var(--gold);letter-spacing:.06em;margin-top:4px">(for now)</div></div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="showPage('quiz')">Calculate My Positioning Gap →</button>
+    <p style="font-size:11px;color:var(--gold);text-align:center;margin-top:16px;letter-spacing:.05em;font-weight:600">17 questions · ~5 minutes · <span style="text-decoration:underline">Completely Free</span></p>
+    <div class="proof" style="margin-top:28px">
+      <div class="pitem"><div class="pnum">350M+</div><div class="plbl">Views Generated</div></div>
+      <div class="pitem"><div class="pnum">12</div><div class="plbl">Industries Gone Viral</div></div>
+      <div class="pitem"><div class="pnum">10,000+</div><div class="plbl">Videos Posted</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUIZ ── -->
+<div id="page-quiz" class="wrap hidden" style="align-items:flex-start;padding-top:40px">
+  <div class="card">
+    <div class="prog-wrap">
+      <div class="prog-meta"><span>Assessment</span><span id="q-counter">1 / 17</span></div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="q-num" id="q-num">Question 1</div>
+    <div class="q-text" id="q-text"></div>
+    <div id="q-input-area"></div>
+    <div class="btn-row">
+      <button class="btn-ghost hidden" id="btn-back" onclick="quizBack()">← Back</button>
+      <button class="btn" id="btn-next" style="flex:1" onclick="quizNext()" disabled>Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── GATE ── -->
+<div id="page-gate" class="wrap hidden">
+  <div class="card">
+    <div class="eyebrow">One Last Step</div>
+    <h2 class="display" style="font-size:clamp(26px,4vw,38px)">Your report is<br/><em>ready to generate</em></h2>
+    <div class="rule"></div>
+
+    <!-- Social proof -->
+    <div class="tstrip">
+      <div class="tcard-sm">
+        <div class="tcard-sm-text">"I was doing 50K–100K views before working with Hypnotiic Media. We tried what I wanted and got the same results as before. With Max's strategy we amassed 4 million views in the first 90 days."</div>
+        <div class="tcard-sm-name">Patrick Kenney</div>
+      </div>
+      <div class="tcard-sm">
+        <div class="tcard-sm-text">"In 2 months we were able to get 1.1 million views without me having to lift a finger."</div>
+        <div class="tcard-sm-name">Anthony Trucks</div>
+        <div class="tcard-sm-role">Ex-NFL Player</div>
+      </div>
+    </div>
+
+    <div class="gate-stats">
+      <div style="text-align:center"><span class="gstat-n">350M+</span><span class="gstat-l">Views Generated</span></div>
+      <div style="text-align:center"><span class="gstat-n">4M</span><span class="gstat-l">Views in 90 Days</span></div>
+      <div style="text-align:center"><span class="gstat-n">12</span><span class="gstat-l">Industries Gone Viral</span></div>
+    </div>
+
+    <p class="body-text" style="margin-bottom:24px">Enter your details and we'll generate your personalised positioning gap report and email it to you instantly.</p>
+    <label class="lbl">First Name</label>
+    <input class="inp" id="gate-name" placeholder="Your first name" oninput="gateCheck()"/>
+    <label class="lbl">Email Address</label>
+    <input class="inp" id="gate-email" placeholder="your@email.com" type="email" oninput="gateCheck()"/>
+    <div class="err hidden" id="gate-err"></div>
+    <button class="btn" id="gate-btn" onclick="submitGate()" disabled>Generate My Report →</button>
+    <p class="fine">No spam. Unsubscribe anytime. By submitting you agree to receive content from Hypnotiic Media.</p>
+  </div>
+</div>
+
+<!-- ── LOADING ── -->
+<div id="page-loading" class="wrap hidden">
+  <div class="card">
+    <div class="eyebrow">Processing</div>
+    <div class="load-title">Running your profile<br/>through the visibility engine…</div>
+    <div class="load-sub">Analysing your psychology. Calculating your positioning gap. Finding your competitors.</div>
+    <ul class="lsteps" id="lsteps"></ul>
+  </div>
+</div>
+
+<!-- ── RESULTS ── -->
+<div id="page-results" class="wrap hidden" style="align-items:flex-start;padding-top:40px">
+  <div class="card" style="max-width:700px">
+    <div class="eyebrow">Your Positioning Gap Report · Hypnot<span style="color:var(--gold)">ii</span>c Media</div>
+
+    <!-- Revenue gap -->
+    <div class="revenue-gap-box">
+      <div class="rg-label">⚠️ Your Positioning Gap</div>
+      <div class="rg-text" id="r-revenue-gap">Calculating…</div>
+    </div>
+
+    <!-- Score + archetype -->
+    <div class="score-row">
+      <div class="score-ring" id="score-ring">
+        <div class="score-n" id="score-n">—</div>
+        <div class="score-of">/100</div>
+      </div>
+      <div>
+        <div class="score-hl" id="score-hl"></div>
+        <div class="arch-tag" id="arch-tag"></div>
+      </div>
+    </div>
+
+    <!-- Note on niche -->
+    <div class="note-box">
+      <div class="rtitle" style="margin-bottom:8px">⚠️ A Note On Your Niche</div>
+      <div class="rbody">If your niche doesn't yet have evidence of proven viral formats on Instagram, that's not a problem — it's actually an opportunity. It means we model formats from adjacent industries that are already working, then adapt them to your world. This is one of the highest-leverage moves we can make for you, and it's exactly what we map out together on your Results Assessment Call.</div>
+    </div>
+
+    <div class="rsec"><div class="rtitle">🧠 Your Visibility Blind Spot</div><div class="rbody" id="r-blind"></div></div>
+    <div class="rsec"><div class="rtitle">⚡ Your Untapped Strength</div><div class="rbody" id="r-strength"></div></div>
+    <div class="rsec"><div class="rtitle">🎯 The One Thing To Fix First</div><div class="rbody" id="r-fix"></div></div>
+
+    <!-- Content gaps -->
+    <div class="rsec">
+      <div class="rtitle">🕳️ 3 Content Gaps Nobody In Your Niche Owns</div>
+      <p class="rbody" style="margin-bottom:14px">These are angles your competitors are ignoring — which means your audience is starving for them. The first creator to own one of these consistently wins that conversation in the algorithm.</p>
+      <div class="gap-cards" id="r-gaps"></div>
+    </div>
+
+    <!-- Content ideas -->
+    <div class="rsec">
+      <div class="rtitle">🎬 5 Ideas You Can Record This Week</div>
+      <p class="rbody" style="margin-bottom:14px">Each one is built around your specific archetype, your niche's proven formats, and the gaps your competitors are leaving open. These aren't templates — they're built for you.</p>
+      <div class="idea-cards" id="r-ideas"></div>
+    </div>
+
+    <!-- Mid-page booking button -->
+    <div class="mid-cta">
+      <div class="mid-cta-head">Ready to turn this into a full content strategy?</div>
+      <div class="mid-cta-sub">On your free Results Assessment Call, Max reviews your report, maps out your competitor research, and shows you exactly what's possible for your niche — including 15x more views on average.</div>
+      <button class="mid-cta-btn" onclick="document.getElementById('page-results').querySelector('.cta-box').scrollIntoView({behavior:'smooth'})">Book My Results Assessment →</button>
+    </div>
+
+    <!-- Competitors -->
+    <div class="rsec">
+      <div class="rtitle">👥 Your Competitor Intelligence</div>
+      <p class="rbody" style="margin-bottom:20px">Real Instagram accounts verified by live search — matched to your exact niche, audience, and content signals. Split into two tiers so you know exactly how to use each one.</p>
+      <div id="comp-list"></div>
+    </div>
+
+    <!-- Research playbook -->
+    <div class="viral-section">
+      <div class="viral-badge">💡 How To Use This</div>
+      <div class="viral-title">Your Research Playbook</div>
+      <div class="viral-sub">You now have two tiers of verified competitors. Here's exactly how to use them:</div>
+      <div class="playbook-step"><span class="playbook-n">1</span><div><div class="playbook-title">Aspirational accounts — reverse-engineer their proven formats</div><div class="playbook-body">These accounts have already figured out what works at scale in your niche. Go to each profile, filter by Reels, and note the hook patterns, video lengths, and caption styles they repeat. This is your format bible.</div></div></div>
+      <div class="playbook-step"><span class="playbook-n">2</span><div><div class="playbook-title">Peer accounts — find what's working right now at your level</div><div class="playbook-body">These creators are winning with similar resources to yours. Anything getting outsized engagement here is a format that's working before the big accounts copy it. Move fast.</div></div></div>
+      <div class="playbook-step"><span class="playbook-n">3</span><div><div class="playbook-title">Model — never copy</div><div class="playbook-body">Take the proven structure. Rebuild it entirely with your own voice, story, and expertise. The framework is borrowed. Everything inside it is yours. That's modelling. Copying is word-for-word — it doesn't work because the original worked because of that specific person delivering it.</div></div></div>
+    </div>
+
+    <!-- What it takes -->
+    <div class="takes-section">
+      <div class="takes-title">The Honest Reality</div>
+      <div class="takes-head">What building a personal brand that actually works requires at your level</div>
+      <div class="takes-items">
+        <div class="takes-item"><span class="takes-arrow">→</span><span>2–3 hours of filming per week, minimum — short-form content requires volume to find what works</span></div>
+        <div class="takes-item"><span class="takes-arrow">→</span><span>A content calendar built around your competitors' proven formats, updated as the algorithm shifts</span></div>
+        <div class="takes-item"><span class="takes-arrow">→</span><span>An editor who understands short-form psychology — not just cuts, but pacing, hooks, and retention</span></div>
+        <div class="takes-item"><span class="takes-arrow">→</span><span>A strategist updating your approach monthly — what worked six months ago rarely works today</span></div>
+        <div class="takes-item"><span class="takes-arrow">→</span><span>The commitment to post daily even when individual posts underperform — volume creates viral probability</span></div>
+      </div>
+      <div class="takes-closer">Most seven-figure business owners have the expertise and the results. What they rarely have is the time, the system, and the team to turn that into daily content that compounds.<br/><br/><strong>That's what Hypnotiic Media does. We write it. We film. We edit. We post. You get the views.</strong> On average, our clients see 15x more views within their first 90 days — with zero content work on their side.</div>
+    </div>
+
+    <!-- Delivery -->
+    <div class="dstrip">
+      <div class="dtitle">📩 Report Delivery</div>
+      <div id="delivery-status"></div>
+    </div>
+
+    <!-- Main CTA -->
+    <div class="cta-box">
+      <div class="cta-eye">Your next step</div>
+      <div class="cta-head">Watch Max explain how to turn your competitor list into your entire content strategy</div>
+      <div class="cta-sub">A short free video breaking down the 5-step competitor modelling framework — and how Hypnotiic Media implements it all for you.</div>
+      <button class="cta-btn" onclick="showPage('video')">Watch the Framework Video →</button>
+      <div class="proof" style="margin-top:24px">
+        <div class="pitem"><div class="pnum" style="font-size:16px">4M</div><div class="plbl">Views in 90 Days (Patrick)</div></div>
+        <div class="pitem"><div class="pnum" style="font-size:16px">1.1M</div><div class="plbl">Views in 60 Days (Anthony)</div></div>
+        <div class="pitem"><div class="pnum" style="font-size:16px">15x</div><div class="plbl">Average View Increase</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIDEO PAGE ── -->
+<div id="page-video" class="hidden" style="background:var(--bg);min-height:100vh">
+  <div class="vpage">
+    <div class="vsec">
+      <div class="eyebrow">Hypnot<span style="color:var(--gold)">ii</span>c Media · Your Next Step</div>
+      <h1 class="display">Here's exactly how to turn<br/>your <em>competitors</em><br/>into your content strategy</h1>
+      <div class="rule"></div>
+      <p class="body-text" style="margin-bottom:0">Watch this short video where Max breaks down the competitor modelling framework — and shows you how to go from invisible to unmissable using the accounts your audience is already following.</p>
+    </div>
+    <div class="vsec" id="implementation">
+      <div class="vsec-lbl">The Framework Video</div>
+      <div style="position:relative;width:100%;background:var(--s1);border:1px solid var(--b1);border-radius:6px;overflow:hidden;margin-bottom:28px">
+        <iframe src="https://www.youtube.com/embed/_DSY_E6e9gg" title="The 5-Step Competitor Modelling Framework" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:420px;display:block;border-radius:4px"></iframe>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+        <a href="https://docs.google.com/document/d/1jRYWja7yu9hHip7-lKKDGQNHOMEeVVNF/edit?usp=sharing" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.2);border-radius:4px;padding:14px 16px;text-decoration:none">
+          <div><div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em;margin-bottom:3px">📄 5-Step Framework + 7-Day Action Plan</div><div style="font-size:11px;color:var(--mid)">Your full implementation SOP — download and follow step by step</div></div>
+          <span style="font-size:11px;color:var(--gold);white-space:nowrap;margin-left:12px">Open →</span>
+        </a>
+        <a href="https://sortfeed.com?aff=Y645Z" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.2);border-radius:4px;padding:14px 16px;text-decoration:none">
+          <div><div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em;margin-bottom:3px">🔧 SortFeed — Sort Instagram By Top Posts</div><div style="font-size:11px;color:var(--mid)">The tool we use to find competitor top content — free to try</div></div>
+          <span style="font-size:11px;color:var(--gold);white-space:nowrap;margin-left:12px">Try Free →</span>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <button class="cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book My Results Assessment →</button>
+        <p style="font-size:12px;color:var(--mid);margin-top:10px;letter-spacing:.04em">↓ See results below</p>
+      </div>
+    </div>
+    <div class="vsec">
+      <div class="max-card">
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af49ce4a2d883588eb97a6.png" style="width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:center top;flex-shrink:0;border:1px solid var(--gold)" alt="Max Hindle"/>
+        <div><div class="max-name">Max Hindle</div><div class="max-role">CEO & Founder · Hypnotiic Media · Hypnotherapist & Author</div><div class="max-bio">Before building Hypnotiic Media, Max spent years as a hypnotherapist studying how the human mind processes influence, identity, and decision-making. That psychological foundation is the core of everything Hypnotiic Media does. The agency has generated 350M+ views for coaches, consultants, and entrepreneurs who were invisible before they found a system that worked.</div></div>
+      </div>
+    </div>
+    <div class="vsec">
+      <div class="max-card">
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69b1947e78565a45913f00f7.jpg" style="width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:center top;flex-shrink:0;border:1px solid var(--gold)" alt="Kathya Aguilar Hindle"/>
+        <div><div class="max-name">Kathya Aguilar Hindle</div><div class="max-role">Co-Founder & Creative Director · Communication Scientist & Choreographer</div><div class="max-bio">Kathya trained in communication sciences and choreography — disciplines rooted in how people move, feel, and respond to what they see. That instinct for visual storytelling and human attention is the creative engine behind everything Hypnotiic Media produces.</div></div>
+      </div>
+    </div>
+    <div class="vsec">
+      <div class="vsec-lbl">The 5-Step Competitor Modelling Process</div>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-n">01</div><div><div class="step-t">Pick 5 accounts from your list to study deeply</div><div class="step-b">Don't try to model all at once. Choose the 5 whose content style and personality feels closest to how you naturally show up. These become your creative reference points — the blueprint you reverse-engineer everything from.</div></div></div>
+        <div class="step-card"><div class="step-n">02</div><div><div class="step-t">Reverse-engineer their top 5 posts each</div><div class="step-b">Sort each account by most engaged content. For each post, write down: the hook, the format, the topic, and why it worked. You're building a pattern library of what your audience already responds to.</div></div></div>
+        <div class="step-card"><div class="step-n">03</div><div><div class="step-t">Find what's working and spot the gap</div><div class="step-b">Look for patterns across all 5 accounts — which concepts and formats get the most attention. Then find the gap: what is the audience clearly asking for in the comments that nobody is consistently delivering?</div></div></div>
+        <div class="step-card"><div class="step-n">04</div><div><div class="step-t">Model their formats and add your unique twist</div><div class="step-b">Take the proven structures, hooks, and formats and rebuild them with your own voice, story, and expertise. Don't copy — model. The framework is borrowed. Everything inside it is uniquely yours.</div></div></div>
+        <div class="step-card"><div class="step-n">05</div><div><div class="step-t">Record, post daily, and reiterate</div><div class="step-b">Execution beats strategy every time. Post daily, pay close attention to performance, and double down on what gets traction. Volume creates viral probability — consistency compounds it.</div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:28px">
+        <button class="cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book My Results Assessment →</button>
+      </div>
+    </div>
+    <div class="vsec">
+      <div class="vsec-lbl">What Clients Say</div>
+      <div class="vid-grid">
+        <div class="vid-wrap"><iframe src="https://www.youtube.com/embed/_Ts9cbZmnbQ" title="Client Testimony" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="vid-wrap"><iframe src="https://www.youtube.com/embed/0BcfGiPWiUg" title="Client Testimony" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="vid-wrap"><iframe src="https://www.youtube.com/embed/VZycrtZ--uE" title="Client Testimony" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+      <div style="text-align:center;margin-top:28px">
+        <button class="cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book My Results Assessment →</button>
+      </div>
+    </div>
+    <div class="vsec">
+      <div class="vsec-lbl">Real Results</div>
+      <div class="proof-row">
+        <div class="pcell"><div class="pcelln">350M+</div><div class="pcelll">Total Views Generated</div></div>
+        <div class="pcell"><div class="pcelln">10,000+</div><div class="pcelll">Videos Posted</div></div>
+        <div class="pcell"><div class="pcelln">12</div><div class="pcelll">Industries Gone Viral</div></div>
+        <div class="pcell"><div class="pcelln">15x</div><div class="pcelll">Average View Increase</div></div>
+      </div>
+      <div class="img-grid">
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f057c270207f1432a8a.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05b9be7094b01feb70.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f057c2702dce7432a88.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f0513dc9c042949c207.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f057116a101e1ba36b9.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f0513dc9c0c0849c206.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f06ace647cde4f29d90.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f06ace647a44ff29d8f.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f057116a1e957ba36b8.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f0513dc9c7b4f49c20a.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05248bef12c60e0efc.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05bfc81f899027c922.png" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05b9be7096d31feb72.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05ace6474d10f29d87.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f05248beffe110e0efd.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69af3f057c2702e5e1432a87.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69b190b6584eaa046d3b4cc4.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69b190b6c2389c0c004d2093.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69b190b6f3d78fe3bb14625c.jpg" class="result-img" alt="Results"/>
+        <img src="https://assets.cdn.filesafe.space/I61SVJYjECoK899VLlko/media/69b190b678565a14c23e46a2.jpg" class="result-img" alt="Results"/>
+      </div>
+    </div>
+    <div id="booking" class="book-box">
+      <div class="eyebrow">Your Next Step</div>
+      <div class="book-title">Book your free<br/><em>Results Assessment Call</em></div>
+      <p class="book-sub">You've done the assessment. Now let's look at your results together. On this call, Max will review your positioning gap report, show you exactly how to put the competitor modelling framework into action for your specific niche — and if there's a fit, explain precisely how Hypnotiic Media can do it all for you.</p>
+      <ul class="book-pts">
+        <li class="book-pt">Max reviews your positioning gap report and competitor list with you</li>
+        <li class="book-pt">You'll see exactly how to put this into action in your niche</li>
+        <li class="book-pt">If there's a fit, Max will show you how Hypnotiic Media implements it done-for-you</li>
+      </ul>
+      <div id="cal-area">
+        <button class="cta-btn" onclick="showCal()">Book My Results Assessment →</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--dim);letter-spacing:.05em;margin-top:40px">© Hypnotiic Media · Turning invisible experts into unmissable authorities</p>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZKWrbjIRdrTXhto-By-KmC-c4U1Et6lOULTYuuM1if2jNi8IUnYek6XlhKYGTtaw/exec";
+const ANTHROPIC_API_KEY = "YOUR_ANTHROPIC_API_KEY_HERE"; // Replace before deploying
+const CLAUDE_MODEL = "claude-sonnet-4-20250514";
+const CALENDLY_URL = "https://calendly.com/maxim1111on/mhm";
+const LS_KEY = "hm_quiz_v2";
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let qIdx = 0;
+let answers = {};
+let otherText = {};
+let firstName = "";
+let userEmail = "";
+let results = null;
+let lastReportData = null;
+
+// ── LOCALSTORAGE ──────────────────────────────────────────────────────────────
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ qIdx, answers, otherText })); } catch(_) {}
+}
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (s && s.answers && Object.keys(s.answers).length > 0) {
+      qIdx = s.qIdx || 0; answers = s.answers || {}; otherText = s.otherText || {};
+      return true;
+    }
+  } catch(_) {}
+  return false;
+}
+function clearState() { try { localStorage.removeItem(LS_KEY); } catch(_) {} }
+
+// ── QUESTIONS ─────────────────────────────────────────────────────────────────
+const QUESTIONS = [
+  { id:"name_business", question:"What's your name and what's your business called?", type:"textarea", placeholder:"e.g. Sarah — I run The Wellness Studio" },
+  { id:"what_you_do", question:"Describe exactly what you do, who you do it for, and what industry you're in.", type:"textarea", clarify:true, hint:"⚠️ Be as specific as possible. Vague answers return vague competitor results. The more precise you are, the more accurate your report.", placeholder:"e.g. I'm a business coach for female entrepreneurs in the wellness space — I help them go from side hustle to consistent 10K months\n\ne.g. I'm a lash artist educator — I teach other lash techs how to build a 6-figure salon business" },
+  { id:"transformation", question:"What specific transformation do you create? What does life look like before and after working with you?", type:"textarea", clarify:true, placeholder:"e.g. Before: overwhelmed, no energy, reactive. After: 3x more productive, sleeping 8 hours, leading with clarity and purpose" },
+  { id:"revenue_range", question:"What is your current annual business revenue? (This allows us to calculate your exact positioning gap.)", type:"choice", options:["Under £100K","£100K–£500K","£500K–£1M","£1M–£3M","£3M+"] },
+  { id:"content_type", question:"What type of content do you post most on Instagram?", type:"choice", options:["Talking head / educational Reels","Behind the scenes / personal","Tips & carousels","Motivational / quotes","Mixed — no real pattern"] },
+  { id:"biggest_struggle", question:"What feels like your single biggest block to being seen on Instagram right now?", type:"choice", options:["I don't know what to say or talk about","I post but get no engagement or reach","I feel like I sound like everyone else in my space","I can't stay consistent","I don't understand what the algorithm rewards"] },
+  { id:"personality", question:"Which best describes how you naturally show up when you're at your best?", type:"choice", options:["Educator — I love breaking complex things down simply","Storyteller — I connect through personal lived experience","Disruptor — I challenge conventional thinking","Motivator — I energise people into action","Authority — I lead with deep expertise and credentials"] },
+  { id:"current_followers", question:"How many followers do you currently have on Instagram?", type:"choice", options:["Under 1,000","1,000–5,000","5,000–20,000","20,000–100,000","100,000+"] },
+  { id:"engagement", question:"How would you describe your current engagement rate?", type:"choice", options:["High — lots of comments, DMs, saves","Average — some likes, occasional comments","Low — posts get seen but rarely interacted with","Very low — feels like posting into the void","I've never tracked it"] },
+  { id:"profile_clarity", question:"If a stranger landed on your Instagram profile right now, how clear would it be what you do and who you help?", type:"choice", options:["Crystal clear — tight, specific, intentional","Mostly clear — but could be sharper","A bit scattered — reflects different phases","Honestly, even I find it confusing"] },
+  { id:"competitor_awareness", question:"How well do you know who your direct competitors are on Instagram?", type:"choice", options:["Very well — I actively study their content","Somewhat — I know a few names but don't study them","Barely — I avoid looking at competitors","Not at all — I have no idea who's in my space"] },
+  { id:"differentiator", question:"What makes you genuinely different from others in your industry? What is your real, unfair advantage?", type:"textarea", clarify:true, placeholder:"e.g. I'm a former NHS surgeon turned burnout coach — I bring clinical credibility to wellness that most coaches can't\n\ne.g. I've personally posted 10,000 videos and gone viral in 12 different niches — no other agency can say that" },
+  { id:"goal", question:"What does success on Instagram look like for you in the next 6 months?", type:"choice", options:["Consistent inbound leads and DMs from ideal clients","A significantly larger, engaged following","Being recognised as the go-to authority in my niche","Viral content that massively expands my reach","All of the above"] },
+  { id:"past_attempts", question:"Have you worked with a content agency, coach, or strategist before to grow on Instagram?", type:"choice", options:["Yes — and it worked well","Yes — but I didn't see results","No — but I've tried following strategies myself","No — this is my first serious attempt at growing"] },
+  { id:"psychology", question:"Be honest — what's the real reason you haven't fully committed to a content strategy yet?", type:"choice", options:["Fear of judgment or being too visible","I don't know where to start or what's right for me","I've tried before and it didn't work so I lost faith","No time — I'm already overwhelmed running my business","Waiting until things feel more ready or polished"] },
+  { id:"anchor_losing", question:"Is there anyone in your space whose content you genuinely respect — or who you're currently losing deals to? Even one name dramatically improves your competitor results.", type:"textarea", optional:true, placeholder:"e.g. @garyvee, @alexhormozi — or 'I keep losing clients to a coach called James Wilson'\n\nLeave blank if you're unsure — we'll find them anyway." },
+  { id:"one_thing", question:"If you could wave a magic wand and fix one thing about your Instagram presence overnight — what would it be and why?", type:"textarea", placeholder:"e.g. I'd want people to actually stop scrolling when they see my content — I feel invisible no matter how much I post" },
+];
+
+const LOADING_STEPS = [
+  { text:"Reading your psychological profile…",             ms:900  },
+  { text:"Calculating your positioning gap…",               ms:2000 },
+  { text:"Identifying your content archetype…",             ms:1800 },
+  { text:"Diagnosing your visibility blind spots…",         ms:3200 },
+  { text:"Generating your 3 content gaps…",                 ms:2500 },
+  { text:"Building your 5 ready-to-record ideas…",          ms:2800 },
+  { text:"Searching Instagram for your exact competitors…", ms:1400 },
+  { text:"Filtering for active personal brands only…",      ms:4200 },
+  { text:"Sorting into aspirational and peer tiers…",       ms:3000 },
+  { text:"Preparing your full report…",                     ms:1600 },
+];
+
+// ── PAGE ROUTING ──────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.classList.add('hidden'));
+  const el = document.getElementById('page-' + name);
+  if (el) { el.classList.remove('hidden'); window.scrollTo(0,0); }
+  if (name === 'quiz') renderQuestion(true);
+  if (name === 'loading') startLoading();
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────────
+function renderQuestion(animate) {
+  const q = QUESTIONS[qIdx];
+  const total = QUESTIONS.length;
+  document.getElementById('q-counter').textContent = `${qIdx+1} / ${total}`;
+  document.getElementById('q-num').textContent = `Question ${qIdx+1}`;
+  document.getElementById('prog-fill').style.width = `${(qIdx/total)*100}%`;
+  document.getElementById('btn-back').classList.toggle('hidden', qIdx === 0);
+  document.getElementById('btn-next').textContent = qIdx === total-1 ? 'Unlock My Report →' : 'Next →';
+
+  const qText = document.getElementById('q-text');
+  const area = document.getElementById('q-input-area');
+  if (animate) {
+    qText.classList.remove('q-transition'); area.classList.remove('q-transition');
+    void qText.offsetWidth;
+    qText.classList.add('q-transition'); area.classList.add('q-transition');
+  }
+  qText.textContent = q.question;
+
+  // Hint
+  let hintEl = document.getElementById('q-hint');
+  if (!hintEl) { hintEl = document.createElement('div'); hintEl.id='q-hint'; qText.parentNode.insertBefore(hintEl, qText.nextSibling); }
+  if (q.hint) { hintEl.innerHTML = q.hint; hintEl.style.cssText='font-size:11px;color:#c8a84b;background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.2);border-radius:4px;padding:8px 12px;margin:10px 0 4px;line-height:1.6;letter-spacing:.02em'; }
+  else { hintEl.innerHTML=''; hintEl.style.cssText=''; }
+
+  if (q.type === 'textarea') {
+    const clarifyBtn = q.clarify ? `<div id="clarify-wrap" style="margin-top:-8px;margin-bottom:16px"><button id="clarify-btn" onclick="clarifyAnswer()" style="background:transparent;border:1px solid rgba(200,168,75,0.35);color:var(--gold);font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:3px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='rgba(200,168,75,0.08)'" onmouseout="this.style.background='transparent'">✦ Clarify with AI</button><span style="font-size:10px;color:#4a4a4a;margin-left:10px">Let AI sharpen your description for better results</span><div id="clarify-result" style="display:none;margin-top:12px;background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.2);border-radius:4px;padding:14px 16px"></div></div>` : '';
+    const optNote = q.optional ? `<div class="optional-note">Optional — skip if unsure, or leave blank</div>` : '';
+    area.innerHTML = `${optNote}<textarea class="q-area" id="q-ans" placeholder="${q.placeholder||''}" oninput="checkNext();resetClarify()" rows="${q.hint?6:4}">${answers[q.id]||''}</textarea>${clarifyBtn}`;
+  } else {
+    const opts = q.options.map(opt => `<button class="choice${answers[q.id]===opt?' sel':''}" onclick="selectChoice('${opt.replace(/'/g,"\\'")}')">${opt}</button>`).join('');
+    const isOther = answers[q.id]==='other';
+    area.innerHTML = `<div class="choices">${opts}<button class="choice${isOther?' sel':''}" onclick="selectChoice('other')">Other — I'll describe it myself</button>${isOther?`<input class="other-input" id="other-inp" placeholder="Type your answer…" value="${otherText[q.id]||''}" oninput="checkNext()"/>`:''}</div>`;
+  }
+  checkNext();
+}
+
+function selectChoice(val) { answers[QUESTIONS[qIdx].id]=val; renderQuestion(false); }
+
+function checkNext() {
+  const q = QUESTIONS[qIdx];
+  const btn = document.getElementById('btn-next');
+  let ok = false;
+  if (q.type==='textarea') {
+    const v = document.getElementById('q-ans')?.value||'';
+    answers[q.id]=v;
+    ok = q.optional ? true : v.trim().length > 5;
+  } else if (answers[q.id]==='other') {
+    const v = document.getElementById('other-inp')?.value||'';
+    otherText[q.id]=v; ok = v.trim().length>2;
+  } else { ok = !!answers[q.id]; }
+  btn.disabled = !ok;
+  saveState();
+}
+
+function quizNext() {
+  const q = QUESTIONS[qIdx];
+  if (q.type==='textarea') answers[q.id] = document.getElementById('q-ans')?.value||'';
+  if (answers[q.id]==='other' && otherText[q.id]) answers[q.id]=otherText[q.id];
+  saveState();
+  if (qIdx < QUESTIONS.length-1) { qIdx++; renderQuestion(true); }
+  else showPage('gate');
+}
+function quizBack() { if (qIdx>0) { qIdx--; renderQuestion(true); } }
+
+// ── GATE ──────────────────────────────────────────────────────────────────────
+function gateCheck() {
+  const n=document.getElementById('gate-name').value.trim();
+  const e=document.getElementById('gate-email').value.trim();
+  document.getElementById('gate-btn').disabled = !(n.length>0 && e.includes('@') && e.includes('.'));
+}
+
+async function submitGate() {
+  firstName = document.getElementById('gate-name').value.trim();
+  userEmail = document.getElementById('gate-email').value.trim();
+  const errEl = document.getElementById('gate-err');
+  errEl.classList.add('hidden');
+  showPage('loading');
+  try {
+    results = await runAnalysis();
+    lastReportData = results;
+    sendToAppsScript({ event:'report_ready', firstName, email:userEmail, niche:answers.what_you_do||'', biggest_struggle:answers.biggest_struggle||'', goal:answers.goal||'', score:results?.score||'', archetype:results?.archetype||'', headline:results?.headline||'', blind_spot:results?.blind_spot||'', strength:results?.strength||'', what_to_fix:results?.what_to_fix||'', revenue_gap:results?.revenue_gap||'', search_terms:(results?.search_terms||[]).join(', ') });
+    showResults(results);
+    clearState();
+  } catch(e) {
+    console.error('Analysis failed:', e);
+    errEl.textContent = 'Something went wrong: ' + (e.message||'Unknown error') + ' — please try again.';
+    errEl.classList.remove('hidden');
+    showPage('gate');
+  }
+}
+
+// ── LOADING ───────────────────────────────────────────────────────────────────
+function startLoading() {
+  const ul = document.getElementById('lsteps');
+  ul.innerHTML = LOADING_STEPS.map((s,i)=>`<li class="lstep" id="lstep-${i}"><div class="ldot"></div>${s.text}</li>`).join('');
+  let step=0;
+  function tick() {
+    document.querySelectorAll('.lstep').forEach((el,i)=>{ el.className='lstep'+(i===step?' active':i<step?' done':''); });
+    if (step<LOADING_STEPS.length-1) { const d=LOADING_STEPS[step].ms; step++; setTimeout(tick,d); }
+  }
+  tick();
+}
+
+// ── AI ANALYSIS ───────────────────────────────────────────────────────────────
+async function runAnalysis() {
+  const answerBlock = QUESTIONS.map(q=>`Q: ${q.question}\nA: ${answers[q.id]||'Not answered'}`).join('\n\n');
+
+  const revenueRange = answers.revenue_range || '';
+  const revenueGapInstruction = revenueRange ? `
+REVENUE GAP CALCULATION:
+Their revenue range: "${revenueRange}"
+Use this to calculate a credible positioning gap. Apply a 20–35% annual revenue uplift that strong personal brand positioning typically delivers for a business at their level. Express this as a range in GBP (£). Frame it as what they are currently leaving on the table due to their positioning gap — not as a guarantee, but as an industry-calibrated estimate.
+Example: "Based on your current revenue level and the positioning gap identified in your assessment, you are likely leaving between £[X] and £[Y] annually on the table — the difference between being the best-kept secret in your industry and being the obvious choice."` : '';
+
+  const prompt = `You are the Instagram Intelligence system built by Hypnotiic Media — a done-for-you content agency founded by Max Hindle, a former hypnotherapist and NLP practitioner, and Kathya Aguilar Hindle, a communication scientist and creative director.
+
+Max's background is not incidental. Before building the agency, he spent years as a hypnotherapist studying how the subconscious mind processes influence, identity, and decision-making. Everything Hypnotiic Media does is rooted in applied psychology, NLP, and behavioural science. The agency has generated over 350 million views for coaches, consultants, and entrepreneurs — and has gone viral in 12 different industries.
+
+YOUR TASK: Produce a deeply personalised psychological brand intelligence report for ${firstName}. Write as Max would speak to a client on a discovery call — direct, perceptive, warm, and never generic. Reference their exact words back to them. Use plain language at all times. Any psychological or hypnotherapy term must be immediately explained in simple language in brackets — never assume the reader knows the terminology.
+
+CROSS-REFERENCE ALL 17 ANSWERS BEFORE WRITING A SINGLE WORD:
+
+- revenue_range + competitor_awareness → calibrates the scale of the positioning gap
+- personality + content_type → reveals archetype misalignment (an Authority posting motivational quotes is playing the wrong game entirely)
+- biggest_struggle + psychology → reveals the subconscious block (fear of judgment + "I don't know what to say" is different to "lost faith from past failure" + overwhelm)
+- engagement + current_followers → calibrates the score (500 followers with high engagement is healthier than 20K with dead engagement)
+- differentiator + transformation → reveals their real unfair advantage — most people leave this completely untapped
+- goal + past_attempts → reveals the expectation vs reality gap — do NOT recommend what has already failed
+- one_thing (the magic wand answer) → this is the most honest answer in the whole assessment. The wish they express in one sentence is the exact thing their content is currently failing to deliver. Reference it directly.
+- anchor_losing → if they named accounts or competitors, factor this into your analysis of their competitive landscape
+
+VISIBILITY SCORE CALIBRATION:
+80–100: Clear niche, consistent posting, strong positioning, high engagement — needs optimisation
+60–79: Solid foundation, one missing content layer — needs a system
+40–59: Posting without strategy, archetype misaligned — needs a reset
+20–39: Inconsistent, psychological blocks present — needs a foundation
+1–19: Deeply blocked or barely active — needs a full rebuild
+
+THE SEVEN CREATOR ARCHETYPES (identify which one ${firstName} is based on ALL their answers):
+1. The Talker: Natural on camera, bullet points, momentum, effortless delivery
+2. The Entertainer: Wants audiences to enjoy themselves, light, fun, creative
+3. The Truth Teller: Speaks with conviction, handles controversy, psychologically secure
+4. The Empath: Wants people to feel understood, warm, loyal audience, anti-controversy
+5. The Storyteller: Speaks from lived experience, hypnotic depth, wisdom-style delivery
+6. The Creative: Artist at heart, obsesses over craft, paralysed by perfectionism
+7. The Authority: Leads with expertise and proof, bold claims, wants to be the obvious best
+
+THREE CONTENT LAYERS — diagnose which ${firstName} is missing:
+TOFU (Top of Funnel): Pure attention — hooks, pattern interrupts, controversy, impossible to ignore. Goal: stop the scroll.
+MOFU (Middle of Funnel): Who are you? Story, personality, vulnerability, relatability. Goal: make them feel connected to the human behind the brand.
+BOFU (Bottom of Funnel): Why should they hire you? Proof, testimonials, credentials, results. This will not go viral — its job is to convert the attention built above.
+
+THE PSYCHOLOGY OF ATTENTION — apply these lenses to the report:
+- Confirmation Bias: People stop and share content that confirms what they already believe. The most shareable content says what your audience already feels but hasn't found words for.
+- Identity/Tribe: Content that creates a clear in-group activates deep belonging instincts. Your audience self-selects and defends the tribe.
+- Polarity: Content that makes everyone comfortable makes nobody feel anything. A strong reaction — even a negative one — is fundamentally more engaging than safe content. (This does NOT mean being controversial for its own sake — it means having a genuine point of view.)
+- The Hook: The brain has 2–5 seconds to decide whether to keep watching. A hook is anything that overrides the default scrolling behaviour — a bold statement, an open loop, a visual pattern interrupt, or a question that demands an answer.
+
+${revenueGapInstruction}
+
+CONTENT GAPS: Identify 3 specific angles or formats that no competitor in their space is currently owning consistently. These should be based on their niche, their transformation, and what their audience is likely frustrated by or hungry for. Each gap should feel like a real opportunity — not a generic suggestion.
+
+CONTENT IDEAS: Generate 5 ready-to-record Reel ideas tailored specifically to ${firstName}'s archetype, niche, and the content gaps identified. For each, provide: a specific hook line (the first words spoken or written on screen), the format (e.g. "Talking head, 30–45 seconds"), and a brief explanation of why this works psychologically for their specific audience.
+
+SEARCH TERMS AND NICHE KEYWORDS: Generate these to find ${firstName}'s direct Instagram competitors:
+- "search_terms": 8 hashtag-style search terms their competitors would use (2–5 words, no spaces, as hashtags)
+- "niche_keywords": 10 root words that must appear in a competitor's bio/name/username to count as a genuine competitor
+
+Return ONLY valid JSON. No markdown. No backticks. Start with { end with }:
+
+{
+  "score": <integer 1-100>,
+  "archetype": "<The [Archetype Name] — e.g. 'The Reluctant Authority'>",
+  "headline": "<One sharp sentence naming their core visibility problem — make it feel like you read their mind>",
+  "revenue_gap": "<One or two sentences calculating their specific positioning gap using their revenue range. Plain language. No jargon. Make the number feel real and credible, not salesy.>",
+  "blind_spot": "<4–5 sentences using the psychology lens. Name the specific mental pattern keeping them invisible — explain it in plain language immediately after naming it. Reference their exact words from the assessment. Sound like Max on a discovery call.>",
+  "strength": "<3–4 sentences. Their genuine untapped advantage based on who they actually are. Be specific to what they shared. Connect it to the content layer and archetype they should lean into.>",
+  "what_to_fix": "<3–4 sentences. The single highest-leverage shift they can make this week. Reference their archetype, their missing content layer, and one specific psychological principle. Give a concrete actionable direction.>",
+  "content_gaps": [
+    {"gap": "<Gap title — 5–8 words>", "opportunity": "<2–3 sentences on what's missing and why owning this angle would win attention in their niche>"},
+    {"gap": "<Gap title>", "opportunity": "<2–3 sentences>"},
+    {"gap": "<Gap title>", "opportunity": "<2–3 sentences>"}
+  ],
+  "content_ideas": [
+    {"hook": "<Exact opening line or on-screen text>", "format": "<e.g. Talking head Reel, 30–45 seconds>", "why": "<1–2 sentences on the psychological reason this works for their specific audience>"},
+    {"hook": "<hook>", "format": "<format>", "why": "<why>"},
+    {"hook": "<hook>", "format": "<format>", "why": "<why>"},
+    {"hook": "<hook>", "format": "<format>", "why": "<why>"},
+    {"hook": "<hook>", "format": "<format>", "why": "<why>"}
+  ],
+  "search_terms": ["<term1>","<term2>","<term3>","<term4>","<term5>","<term6>","<term7>","<term8>"],
+  "niche_keywords": ["<kw1>","<kw2>","<kw3>","<kw4>","<kw5>","<kw6>","<kw7>","<kw8>","<kw9>","<kw10>"]
+}`;
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json","x-api-key":ANTHROPIC_API_KEY,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true" },
+    body:JSON.stringify({ model:CLAUDE_MODEL, max_tokens:5000, messages:[{ role:"user", content:prompt }] })
+  });
+  if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  const raw = data.content?.find(b=>b.type==="text")?.text||"";
+  if (!raw) throw new Error("Empty response from AI");
+  return extractJSON(raw);
+}
+
+function extractJSON(t) {
+  try { return JSON.parse(t.trim()); } catch(_) {}
+  try { return JSON.parse(t.replace(/```json|```/gi,"").trim()); } catch(_) {}
+  const s=t.indexOf("{"), e=t.lastIndexOf("}");
+  if (s!==-1 && e!==-1) { try { return JSON.parse(t.slice(s,e+1)); } catch(_) {} }
+  throw new Error("Could not parse AI response");
+}
+
+// ── APPS SCRIPT (email + sheet) ───────────────────────────────────────────────
+async function sendToAppsScript(data) {
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method:"POST",
+      mode:"no-cors",
+      body:JSON.stringify(data)
+    });
+    console.log("✅ Data sent to Apps Script");
+  } catch(e) { console.warn("Apps Script:", e.message); }
+}
+
+// ── AI CLARIFY ────────────────────────────────────────────────────────────────
+function resetClarify() {
+  const r=document.getElementById('clarify-result');
+  if (r) { r.style.display='none'; r.innerHTML=''; }
+}
+
+async function clarifyAnswer() {
+  const raw = document.getElementById('q-ans')?.value?.trim();
+  if (!raw || raw.length<10) return;
+  const btn=document.getElementById('clarify-btn');
+  const result=document.getElementById('clarify-result');
+  if (!btn||!result) return;
+  btn.textContent='✦ Clarifying…'; btn.disabled=true;
+  result.style.display='block';
+  result.innerHTML='<div style="color:#4a4a4a;font-size:12px">Reading your description…</div>';
+  try {
+    const qId = QUESTIONS[qIdx]?.id;
+    let systemPrompt;
+    if (qId==='transformation') {
+      systemPrompt='You are sharpening a before/after transformation statement for a content assessment. Rewrite this into 1-2 punchy sentences: "Before: [specific pain state]. After: [specific measurable result]." Make the before viscerally specific. Make the after a concrete outcome, not a feeling. Max 40 words. Return ONLY the rewritten version. No preamble. No quotes.';
+    } else if (qId==='differentiator') {
+      systemPrompt='You are sharpening a differentiator statement. Rewrite into ONE sharp sentence (max 25 words) naming their real unfair advantage. Vague = useless. Specific = powerful. No buzzwords. Return ONLY the rewritten version. No preamble. No quotes.';
+    } else {
+      systemPrompt='You are clarifying a business description for an Instagram competitor analysis tool. Rewrite into ONE precise sentence (max 30 words) making crystal clear: (1) exact service/product, (2) exact customer type, (3) industry. Do NOT confuse B2B and B2C. Keep the exact verb. Return ONLY the sentence. No preamble. No quotes.';
+    }
+    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:300,system:systemPrompt,messages:[{role:'user',content:raw}]})});
+    const data=await res.json();
+    const clarified=data.content?.find(b=>b.type==='text')?.text?.trim();
+    if (!clarified) throw new Error('No response');
+    result.innerHTML=`<div style="font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">✦ AI Clarified Version</div><div style="font-size:13px;color:var(--white);line-height:1.7;margin-bottom:12px">${clarified}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="applyClarified(this)" data-text="${clarified.replace(/"/g,'&quot;')}" style="background:var(--gold);color:#000;border:none;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:3px;cursor:pointer;font-weight:600">Use This →</button><button onclick="resetClarify();document.getElementById('clarify-btn').textContent='✦ Clarify with AI';document.getElementById('clarify-btn').disabled=false" style="background:transparent;border:1px solid var(--b2);color:var(--mid);font-family:'Outfit',sans-serif;font-size:11px;padding:8px 14px;border-radius:3px;cursor:pointer">Keep Mine</button></div>`;
+    btn.textContent='✦ Clarify with AI'; btn.disabled=false;
+  } catch(e) {
+    result.innerHTML='<div style="color:#666;font-size:12px">Could not clarify — please continue with your own description.</div>';
+    btn.textContent='✦ Clarify with AI'; btn.disabled=false;
+  }
+}
+
+function applyClarified(btn) {
+  const text=btn.getAttribute('data-text');
+  const area=document.getElementById('q-ans');
+  if (area&&text) {
+    area.value=text; checkNext();
+    const result=document.getElementById('clarify-result');
+    if (result) { result.innerHTML='<div style="color:var(--gold);font-size:12px">✓ Applied</div>'; setTimeout(()=>{result.style.display='none';},1500); }
+  }
+}
+
+// ── RESULTS ───────────────────────────────────────────────────────────────────
+function showResults(r) {
+  if (!r||typeof r!=='object') { console.error('Invalid results', r); return; }
+
+  const score = r.score||0;
+  const sc = score>=70?'var(--green)':score>=45?'var(--orange)':'var(--red)';
+  document.getElementById('score-ring').style.borderColor=sc;
+  document.getElementById('score-n').style.color=sc;
+  document.getElementById('score-n').textContent=score;
+  document.getElementById('score-hl').textContent=r.headline||'';
+  document.getElementById('arch-tag').textContent=r.archetype||'';
+  document.getElementById('r-revenue-gap').textContent=r.revenue_gap||'Your positioning gap has been calculated — see your full report below.';
+  document.getElementById('r-blind').textContent=r.blind_spot||'';
+  document.getElementById('r-strength').textContent=r.strength||'';
+  document.getElementById('r-fix').textContent=r.what_to_fix||'';
+
+  // Content gaps
+  const gapsEl = document.getElementById('r-gaps');
+  if (r.content_gaps?.length) {
+    gapsEl.innerHTML = r.content_gaps.map(g=>`<div class="gap-card"><div class="gap-title">${g.gap||''}</div><div class="gap-body">${g.opportunity||''}</div></div>`).join('');
+  } else { gapsEl.innerHTML='<div class="viral-error">Content gap analysis unavailable.</div>'; }
+
+  // Content ideas
+  const ideasEl = document.getElementById('r-ideas');
+  if (r.content_ideas?.length) {
+    ideasEl.innerHTML = r.content_ideas.map(idea=>`<div class="idea-card"><div class="idea-hook">"${idea.hook||''}"</div><div class="idea-meta"><span class="idea-format">${idea.format||''}</span></div><div class="idea-why">${idea.why||''}</div></div>`).join('');
+  } else { ideasEl.innerHTML='<div class="viral-error">Content ideas unavailable.</div>'; }
+
+  // Delivery status
+  document.getElementById('delivery-status').innerHTML=`<div class="sent">✅ Your report is being sent to ${userEmail}</div><div class="spam-warn">⚠️ <strong>Check your spam folder</strong> — the email may land there while we're in beta. Add media@maxhindle.com to your contacts now to ensure all future emails land in your inbox.</div>`;
+
+  showPage('results');
+
+  // Start competitor scan
+  document.getElementById('comp-list').innerHTML=`<div style="padding:28px 0;text-align:center"><div class="viral-spinner"></div><div id="scan-status" style="font-size:13px;color:var(--gold);margin-bottom:8px">Scanning Instagram for your exact competitors…</div><div style="font-size:11px;color:var(--mid);margin-bottom:14px">Searching by niche · audience · content signals</div><div style="display:inline-block;background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.15);border-radius:4px;padding:10px 16px;max-width:340px"><div style="font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px">⏳ This takes 60–90 seconds</div><div style="font-size:11px;color:#6a6a6a;line-height:1.7">The depth of this search is what makes your competitor results precise. Every second here saves you hours of manual research.</div></div></div>`;
+
+  if (r.search_terms?.length) {
+    const ctx = { what_they_do:answers.what_you_do||'', differentiator:answers.differentiator||'', transformation:answers.transformation||'', anchor_losing:answers.anchor_losing||'', content_type:answers.content_type||'', personality:answers.personality||'', archetype:r.archetype||'', headline:r.headline||'' };
+    runLiveScan(r.search_terms, r.niche_keywords||[], ctx);
+  }
+}
+
+// ── COMPETITOR SCAN ───────────────────────────────────────────────────────────
+async function runLiveScan(searchTerms, nicheKeywords, context) {
+  function setStatus(msg) { const el=document.getElementById('scan-status'); if(el) el.textContent=msg; }
+  const timers=[];
+  [[3000,'Searching Instagram for your exact niche…'],[10000,'Scanning creator profiles and bios…'],[22000,'Filtering for active personal brands…'],[38000,'Checking follower and engagement signals…'],[54000,'Sorting into aspirational and peer tiers…'],[68000,'Almost there — finalising your matches…']].forEach(([d,m])=>timers.push(setTimeout(()=>setStatus(m),d)));
+  function clearTimers() { timers.forEach(t=>clearTimeout(t)); }
+
+  try {
+    const ctx = context||{};
+    const anchorNote = ctx.anchor_losing ? `\n\nIMPORTANT ANCHOR: The person mentioned these accounts or competitors they admire or lose deals to: "${ctx.anchor_losing}". Use these as seed accounts — find similar accounts to these, and include any that are direct competitors.` : '';
+
+    const userPrompt = `You are a world-class Instagram competitor research specialist with deep knowledge of social media growth patterns.
+
+STEP 1 — UNDERSTAND THIS PERSON'S EXACT BUSINESS MODEL:
+Before searching, be absolutely precise about what this person does and who they serve:
+
+- What they do and who they serve: "${ctx.what_they_do}"
+- Their differentiator: "${ctx.differentiator}"
+- Their transformation: "${ctx.transformation}"
+- Their content style: "${ctx.content_type}"
+- Their creator personality: "${ctx.personality}"
+- Their archetype: "${ctx.archetype}"${anchorNote}
+
+STEP 2 — LOCK IN THE BUSINESS MODEL (CRITICAL):
+Before searching, answer these internally:
+A) What is the EXACT business model? (coaching, agency, education, product, service, B2B, B2C?)
+B) Who is the EXACT customer? (not the industry — the specific buyer)
+C) What problem does the customer have BEFORE they buy?
+
+Getting this wrong means every competitor will be wrong. A "lash educator who teaches lash techs to build businesses" is NOT the same as "a lash artist who showcases their own work." Different business model = different competitors entirely.
+
+STEP 3 — SEARCH FOR COMPETITORS:
+Run 6–8 web searches. Vary the angle each time:
+- "site:instagram.com [exact profession] [specific transformation or outcome]"
+- "instagram [creator type] [specific niche] [audience type] followers"
+- "[industry] personal brand instagram [B2B/B2C depending on model]"
+- Also search for: "[specific profession] instagram creator 2024" and "[niche] instagram expert reels"
+
+STEP 4 — PERSONAL BRAND FILTER (MANDATORY — every account MUST pass ALL of these):
+✓ A real person's face and name IS the brand — not a company logo, team account, or stock photo
+✓ They post Reels consistently — at minimum weekly, ideally more. Dead accounts or static-image-only accounts DO NOT qualify
+✓ Evidence of social media traction — views, engagement, or a growing following from their content
+✓ Their bio mentions a specific transformation, expertise, or outcome — not just a job title
+✓ Their audience matches the EXACT audience of the person being analysed — same buyer, same problem, same industry context
+
+STEP 5 — SPLIT INTO TWO TIERS:
+ASPIRATIONAL (100K+ followers): Proven operators at scale. Aim for 3–5 accounts.
+PEER (5K–99K followers): Winning right now with similar resources. Aim for 3–5 accounts. These are often MORE useful to model.
+
+If you cannot find enough accounts in a specific tier, include what you can find — never invent accounts. Any real account with verified details is better than a made-up one.
+
+For each account, provide:
+- username (exact Instagram handle, no @)
+- full_name (their real name or display name)
+- bio (their actual bio text as it appears on Instagram)
+- followers (actual number)
+- why (one sentence: exactly why this is a direct competitor — mention what they post, who they serve, and what makes them relevant)
+
+Return ONLY this JSON — no markdown, no explanation:
+{
+  "aspirational": [
+    {"username":"exacthandle","full_name":"Real Name","bio":"actual bio text","followers":500000,"why":"Posts daily Reels teaching [exact topic] to [exact audience] — same transformation as the person being analysed."}
+  ],
+  "peer": [
+    {"username":"exacthandle","full_name":"Real Name","bio":"actual bio text","followers":28000,"why":"Consistently posts [format] content for [audience] — winning at this level with similar resources."}
+  ]
+}`;
+
+    const messages = [{ role:'user', content:userPrompt }];
+    let finalResult = null;
+    let iterations = 0;
+
+    while (iterations < 12 && !finalResult) {
+      iterations++;
+      const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:4000,tools:[{type:'web_search_20250305',name:'web_search'}],messages})});
+      if (!res.ok) throw new Error('API error '+res.status);
+      const data = await res.json();
+
+      if (data.content?.length) messages.push({ role:'assistant', content:data.content });
+
+      if (data.stop_reason==='end_turn') {
+        const textBlock=data.content?.find(b=>b.type==='text');
+        if (textBlock?.text) {
+          try {
+            const raw=extractJSON(textBlock.text);
+            if ((raw.aspirational?.length||0)+(raw.peer?.length||0)>0) { finalResult=raw; }
+          } catch(e) { console.warn('JSON parse attempt failed',e); }
+        }
+        break;
+      }
+
+      if (data.stop_reason==='tool_use') {
+        const toolUses=data.content.filter(b=>b.type==='tool_use');
+        if (toolUses.length) {
+          const toolResults=toolUses.map(b=>({ type:'tool_result', tool_use_id:b.id, content:'Search executed. Please continue finding competitor accounts based on the search results and return the final JSON.' }));
+          messages.push({ role:'user', content:toolResults });
+        }
+        continue;
+      }
+      break;
+    }
+
+    clearTimers();
+
+    if (!finalResult || (finalResult.aspirational?.length||0)+(finalResult.peer?.length||0)===0) {
+      throw new Error('No competitor accounts found — the AI could not locate verified accounts in this niche.');
+    }
+
+    renderCompetitors(finalResult);
+
+    // Send competitor list to Apps Script for email + sheet
+    const allAccounts = [...(finalResult.aspirational||[]),...(finalResult.peer||[])];
+    const competitorText = allAccounts.map((a,i)=>{
+      const f=a.followers>=1000000?(a.followers/1000000).toFixed(1)+'M':a.followers>=1000?Math.round(a.followers/1000)+'K':String(a.followers||'—');
+      return `${i+1}. @${a.username} — ${a.full_name||''} (${f})`;
+    }).join('\n');
+
+    sendToAppsScript({ event:'competitors_ready', email:userEmail, firstName, competitors:competitorText, competitor_count:allAccounts.length });
+
+  } catch(e) {
+    clearTimers();
+    console.error('Scan failed:', e.message);
+    document.getElementById('comp-list').innerHTML=`<div class="viral-error" style="padding:28px"><div style="margin-bottom:10px">${e.message}</div><a href="#" onclick="runLiveScan(${JSON.stringify(searchTerms)},${JSON.stringify(nicheKeywords)},${JSON.stringify(context)});return false" style="color:var(--gold);font-size:12px;letter-spacing:.08em">Retry scan →</a></div>`;
+  }
+}
+
+// ── RENDER COMPETITORS ────────────────────────────────────────────────────────
+function renderCompetitors(data) {
+  const el=document.getElementById('comp-list');
+  if (!el) return;
+
+  const aspirational=(data.aspirational||[]).sort((a,b)=>(b.followers||0)-(a.followers||0));
+  const peer=(data.peer||[]).sort((a,b)=>(b.followers||0)-(a.followers||0));
+
+  function fmt(n) { if(!n||isNaN(n))return'—'; if(n>=1000000)return(n/1000000).toFixed(1)+'M'; if(n>=1000)return Math.round(n/1000)+'K'; return String(n); }
+
+  function card(c) {
+    const handle=(c.username||'').replace('@','');
+    return `<div class="ccard">
+      <div class="ctop">
+        <span class="cname">${c.full_name||handle}</span>
+        <a href="https://instagram.com/${handle}" target="_blank" rel="noopener" class="chandle">@${handle}</a>
+        <span class="cfoll">${fmt(c.followers)}</span>
+      </div>
+      ${c.bio?`<div class="cbio">"${c.bio.slice(0,140)}${c.bio.length>140?'…':''}"</div>`:''}
+      <div class="cwhy-row">
+        ${c.why?`<div class="cwhy">${c.why}</div>`:''}
+        <a href="https://instagram.com/${handle}" target="_blank" rel="noopener" class="cview">View Profile →</a>
+      </div>
+    </div>`;
+  }
+
+  let html='';
+
+  if (aspirational.length) {
+    html+=`<div class="tier-section"><div class="tier-header"><span class="tier-name">Aspirational</span><span class="tier-desc">100K+ followers — proven formats to model at scale</span></div><div class="clist">${aspirational.map(card).join('')}</div></div>`;
+  }
+  if (peer.length) {
+    html+=`<div class="tier-section"><div class="tier-header"><span class="tier-name">Peer Level</span><span class="tier-desc">5K–99K followers — winning right now with similar resources</span></div><div class="clist">${peer.map(card).join('')}</div></div>`;
+  }
+  if (!html) { el.innerHTML='<div class="viral-error">No competitor data returned.</div>'; return; }
+  el.innerHTML=html;
+}
+
+// ── CALENDLY ──────────────────────────────────────────────────────────────────
+function showCal() {
+  document.getElementById('cal-area').innerHTML=`<iframe src="${CALENDLY_URL}?embed_type=Inline&hide_gdpr_banner=1&primary_color=c8a84b" width="100%" height="650" frameborder="0" title="Book a strategy call" style="border-radius:5px"></iframe>`;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+(function init() {
+  // Deep link: ?page=video
+  const params=new URLSearchParams(window.location.search);
+  if (params.get('page')==='video') {
+    showPage('video');
+    if (window.location.hash==='#implementation') {
+      setTimeout(()=>{ const e=document.getElementById('implementation'); if(e)e.scrollIntoView({behavior:'smooth'}); },200);
+    }
+    return;
+  }
+
+  // Check for saved quiz progress
+  if (loadState()) {
+    const banner=document.getElementById('resume-banner');
+    const label=document.getElementById('resume-q-label');
+    if (banner&&label) {
+      banner.classList.remove('hidden');
+      label.textContent=`Question ${qIdx+1}`;
+    }
+  }
+})();
+
+function resumeQuiz() { showPage('quiz'); }
+function clearAndStart() { clearState(); qIdx=0; answers={}; otherText={}; document.getElementById('resume-banner').classList.add('hidden'); }
+</script>
+</body>
+</html>
